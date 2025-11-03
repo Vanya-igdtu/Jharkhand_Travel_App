@@ -117,6 +117,43 @@ def api_generate_itinerary(payload: GenerateRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.get("/api/analytics")
+def api_analytics():
+    try:
+        # Static demo data; replace with real analytics when available
+        return {
+            "kpis": {
+                "totalVisitors": 128450,
+                "avgStay": 2.7,
+                "revenue": 35600000,
+                "occupancy": 68.4,
+            },
+            "topLocations": [
+                {"name": "Ranchi", "visitors": 40210},
+                {"name": "Deoghar", "visitors": 31230},
+                {"name": "Netarhat", "visitors": 20400},
+                {"name": "Palamu", "visitors": 15220},
+                {"name": "Jamshedpur", "visitors": 11230},
+            ],
+            "topPlaces": [
+                {"name": "Hundru Falls", "visitors": 18900},
+                {"name": "Betla National Park", "visitors": 17120},
+                {"name": "Baidyanath Temple", "visitors": 16550},
+                {"name": "Parasnath Hill", "visitors": 14110},
+                {"name": "Patratu Valley", "visitors": 13330},
+            ],
+            "trends": [
+                {"date": "2025-05", "visitors": 18000},
+                {"date": "2025-06", "visitors": 19200},
+                {"date": "2025-07", "visitors": 21000},
+                {"date": "2025-08", "visitors": 22300},
+                {"date": "2025-09", "visitors": 23000},
+            ],
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
 class SafetyPromptRequest(BaseModel):
     prompt: str
 

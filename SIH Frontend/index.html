@@ -11,15 +11,9 @@
 window.addEventListener('DOMContentLoaded', async () => {
 const apiRoot = (typeof apiBase !== 'undefined') ? apiBase : '';
 const dataFetcher = async () => {
-const res = await fetch(`${apiRoot}/api/analytics`);
-if (!res.ok) throw new Error('Failed to load analytics');
-return await res.json();function goBack() {
-  window.history.back();
-}function goBack() {
-  window.history.back();
-}function goBack() {
-  window.history.back();
-}
+  const res = await fetch(`${apiRoot}/api/analytics`);
+  if (!res.ok) throw new Error('Failed to load analytics');
+  return await res.json();
 };
 window.initAnalyticsDashboard('#analytics-root', dataFetcher);
 });
@@ -213,10 +207,10 @@ AI Safety & Constraints Advisor
 <p class="text-sm text-gray-600 mb-3">Ask for safety tips, permits, timings, and do/don'ts for a place.</p>
 <textarea id="safetyPrompt" class="border rounded p-2 w-full mb-3" rows="3" placeholder="e.g., Safety tips for trekking around Betla National Park"></textarea>
 <button id="safetyGenBtn" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded w-full">Generate Safety Guidance</button>
-<div class="mt-3 text-sm">
-<div id="safetyError" class="hidden p-2 bg-red   -50 text-red-700 rounded"></div>
-<pre id="safetyResult" class="whitespace-pre-wrap text-gray-700"></pre>
-</div>
+            <div class="mt-3 text-sm">
+                <div id="safetyError" class="hidden p-2 bg-red-50 text-red-700 rounded"></div>
+                <pre id="safetyResult" class="whitespace-pre-wrap text-gray-700"></pre>
+            </div>
 </div>
 </div>
 <h3 class="heading-sub mb-6 section-title">Explore more places</h3>
@@ -229,7 +223,7 @@ AI Safety & Constraints Advisor
             <p class="text-sm text-gray-600">Wildlife safari and nature.</p>
             <div class="mt-3 flex gap-2">
                 <button onclick="openTab('betla')" class="bg-emerald-600 text-white px-3 py-1 rounded text-sm">Info</button>
-                <button onclick="alert('To be added soon')" class="bg-orange-500 text-white px-3 py-1 rounded text-sm">AR/VR Preview</button>
+                <button onclick="window.location.href='betlaparkARVR.html'" class="bg-orange-500 text-white px-3 py-1 rounded text-sm">AR/VR Preview</button>
             </div>
         </div>
     </div>
@@ -1666,7 +1660,9 @@ let interval = setInterval(()=>{ index=(index+1)%total; updateCarousel(); }, 300
 function resetInterval(){ clearInterval(interval); interval=setInterval(()=>{index=(index+1)%total; updateCarousel();},3000);}
 updateCarousel();
 // Itinerary generator (calls backend)
-const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000' : '';
+// Ensure a global API root is available everywhere
+window.apiRoot = window.apiRoot || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://127.0.0.1:8000' : '');
+const apiBase = window.apiRoot; // kept for backward-compat
 // Toggle custom destination input
 const destSel = document.getElementById('destSel');
 const destCustom = document.getElementById('destCustom');
@@ -2052,7 +2048,7 @@ btn.classList.add('bg-emerald-600', 'text-white', 'active');
 }
 }
 function startARVR() {
-window.location.href = 'hundrufall_arvr.html';
+window.location.href = 'hundrufallsARVR.html';
 }
 </script>
 </body>

@@ -26,4 +26,11 @@ def chat_node(state):
         chat_history = state.get('chat_history', []) + [chat_entry]
         return {"chat_response": response, "chat_history": chat_history}
     except Exception as e:
-        return {"chat_response": "", "warning": str(e)}
+        # Always return a user-visible fallback so the UI never shows a blank
+        fallback = (
+            "I'm having trouble reaching the AI model right now. "
+            "Please ensure Ollama is running (http://127.0.0.1:11434) and the model 'llama3.2' is available."
+        )
+        chat_entry = {"question": state.get('user_question', ''), "response": fallback}
+        chat_history = state.get('chat_history', []) + [chat_entry]
+        return {"chat_response": fallback, "warning": str(e), "chat_history": chat_history}
